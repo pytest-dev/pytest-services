@@ -38,7 +38,7 @@ def workaround_issue_20(handler):
 @contextlib.contextmanager
 def dont_capture(request):
     """Suspend capturing of stdout by pytest."""
-    capman = request.config.pluginmanager.getplugin("capturemanager")
+    capman = request.config.pluginmanager.get_plugin("capturemanager")
     capman.suspendcapture()
     try:
         yield
